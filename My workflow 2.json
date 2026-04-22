@@ -1,0 +1,139 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1664,
+        -592
+      ],
+      "id": "6b88b7ce-32bf-43d9-b8ae-b5a0d42ef2d1",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "llama3:latest",
+          "mode": "id"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "Dame un consejo de 2 lineas para vender perfumes por redes sociales en rionegro antioquia"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.ollama",
+      "typeVersion": 1,
+      "position": [
+        -1440,
+        -592
+      ],
+      "id": "30d46fd3-fca1-49a5-89c1-e2582b7ac74d",
+      "name": "Message a model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "VsVCzzvNmvl9zl2N",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8e8b19b2-0e1c-4015-b493-fdf8bac6f842",
+              "name": "consejo_final",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1088,
+        -592
+      ],
+      "id": "aea1a355-517b-4222-b208-3d36b9a4abce",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "content": "Este nodo esta conteniendo a llama la IA configuracion\n",
+        "height": 80,
+        "width": 160,
+        "color": "#EC6E65"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1408,
+        -400
+      ],
+      "id": "0ed94e87-25fc-486f-9b4b-b07e4b440e17",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Este nodo contiene el titulo del consejo generado por llama IA",
+        "height": 80,
+        "width": 176,
+        "color": "#89B390"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1120,
+        -400
+      ],
+      "id": "acd3e571-160b-4796-89f6-c9e4886ed7de",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "56724922-3823-4757-9f33-adfedd1a000e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "15d40c5c8ec27df317afbb6fe2ef72b9a65a1f68c79d46dabd9a6bc4d5a57b90"
+  },
+  "id": "oEtw8vPVjiyYdLzy",
+  "tags": []
+}
