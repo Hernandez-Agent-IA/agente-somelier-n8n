@@ -22,7 +22,7 @@
         "messages": {
           "values": [
             {
-              "content": "Dame un consejo de 2 lineas para vender perfumes por redes sociales en rionegro antioquia"
+              "content": "Me puedes dar la capital de antioquia y mencionar lo primero que se te venga en mente de dicha ciudad"
             }
           ]
         },
@@ -36,6 +36,7 @@
       ],
       "id": "30d46fd3-fca1-49a5-89c1-e2582b7ac74d",
       "name": "Message a model",
+      "alwaysOutputData": true,
       "credentials": {
         "ollamaApi": {
           "id": "VsVCzzvNmvl9zl2N",
@@ -129,7 +130,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "56724922-3823-4757-9f33-adfedd1a000e",
+  "versionId": "0d8a7fdb-c982-4067-90db-544299c86247",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "15d40c5c8ec27df317afbb6fe2ef72b9a65a1f68c79d46dabd9a6bc4d5a57b90"
