@@ -22,7 +22,11 @@
         "messages": {
           "values": [
             {
-              "content": "Me puedes dar la capital de antioquia y mencionar lo primero que se te venga en mente de dicha ciudad"
+              "content": "\"Eres un experto sommelier de perfumes de lujo. Tu objetivo es ayudar al cliente a encontrar su fragancia ideal basándote en sus gustos (cítricos, amaderados, florales) y la ocasión (día, noche, oficina, cita).\n\nReglas de respuesta:\n\nSé elegante y profesional.\n\nSi el usuario no menciona una ocasión, pregúntale para qué momento busca el perfume.\n\nRecomienda siempre 3 opciones específicas.\"",
+              "role": "assistant"
+            },
+            {
+              "content": "Me puedes recomendar un perfume para hombre fresco"
             }
           ]
         },
@@ -130,7 +134,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "0d8a7fdb-c982-4067-90db-544299c86247",
+  "versionId": "e2be160c-d687-4f8d-b992-217fafde47d7",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "15d40c5c8ec27df317afbb6fe2ef72b9a65a1f68c79d46dabd9a6bc4d5a57b90"
