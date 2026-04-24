@@ -2,24 +2,13 @@
   "name": "My workflow 2",
   "nodes": [
     {
-      "parameters": {},
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        -2176,
-        -912
-      ],
-      "id": "6b88b7ce-32bf-43d9-b8ae-b5a0d42ef2d1",
-      "name": "When clicking ‘Execute workflow’"
-    },
-    {
       "parameters": {
         "assignments": {
           "assignments": [
             {
               "id": "8e8b19b2-0e1c-4015-b493-fdf8bac6f842",
               "name": "consejo_final",
-              "value": "={{ $json.content }}",
+              "value": "=Usuario: {{ $('When chat message received').item.json.chatInput }}\nIA: {{ $json.output }}",
               "type": "string"
             }
           ]
@@ -29,16 +18,14 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -1584,
-        -912
+        -2256,
+        -1008
       ],
       "id": "aea1a355-517b-4222-b208-3d36b9a4abce",
       "name": "Edit Fields"
     },
     {
       "parameters": {
-        "promptType": "define",
-        "text": "=Gran somelier te acuerdas de mi nombre",
         "options": {
           "systemMessage": "\"Eres un experto sommelier de perfumes de lujo. Tu objetivo es ayudar al cliente a encontrar su fragancia ideal basándote en sus gustos (cítricos, amaderados, florales) y la ocasión (día, noche, oficina, cita).\n\nReglas de respuesta:\n\nSé elegante y profesional.\n\nSi el usuario no menciona una ocasión, pregúntale para qué momento busca el perfume.\n\nRecomienda siempre 3 opciones específicas.\""
         }
@@ -46,8 +33,8 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -1936,
-        -912
+        -2608,
+        -1008
       ],
       "id": "8c0cd995-b45a-49c5-a5a6-da42b08e00ff",
       "name": "AI Agent",
@@ -61,8 +48,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
       "typeVersion": 1,
       "position": [
-        -2000,
-        -656
+        -2608,
+        -1136
       ],
       "id": "35ae5c32-afcd-4731-94b0-968c7c8dd5e1",
       "name": "Ollama Chat Model",
@@ -82,26 +69,29 @@
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.3,
       "position": [
-        -1840,
-        -656
+        -2608,
+        -816
       ],
       "id": "ca059eb0-90a3-499d-97e8-6f047078cb10",
       "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -2832,
+        -1008
+      ],
+      "id": "e1e1b45c-ffa2-4d22-81f9-1dbd3d9ad24b",
+      "name": "When chat message received",
+      "webhookId": "cd207d94-6ec5-4f09-b0a3-94d67e74a01a"
     }
   ],
   "pinData": {},
   "connections": {
-    "When clicking ‘Execute workflow’": {
-      "main": [
-        [
-          {
-            "node": "AI Agent",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "AI Agent": {
       "main": [
         [
@@ -134,6 +124,17 @@
           }
         ]
       ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -141,7 +142,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "98f81977-96da-47b0-81f4-a62c3df14855",
+  "versionId": "75e5fbc4-6874-4f17-a751-a2a2c383697b",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "15d40c5c8ec27df317afbb6fe2ef72b9a65a1f68c79d46dabd9a6bc4d5a57b90"
